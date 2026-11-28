@@ -1,5 +1,5 @@
 #include <asp/time/Duration.hpp>
-#include <Geode/loader/Types.hpp>
+#include <Geode/loader/Mod.hpp>
 
 class SaveButtons {
 public:

@@ -6,7 +6,6 @@
 #include <Geode/binding/LocalLevelManager.hpp>
 #define FTS_FUZZY_MATCH_IMPLEMENTATION
 #include <Geode/external/fts/fts_fuzzy_match.h>
-#include <Geode/loader/Mod.hpp>
 #include <Geode/ui/Notification.hpp>
 #include <Geode/ui/Scrollbar.hpp>
 #include <Geode/ui/TextInput.hpp>
@@ -71,8 +70,11 @@ bool SBSavePopup::init() {
 
     auto textInput = TextInput::create(400.0f, "Search Mods...");
     textInput->setPosition({ 210.0f, 200.0f });
+    textInput->setCallback([this](const std::string& text) {
+        saveQuery = text;
+        updateMods();
+    });
     textInput->setString(saveQuery);
-    textInput->setDelegate(this);
     textInput->setID("search-input");
     m_mainLayer->addChild(textInput);
 
@@ -106,14 +108,14 @@ bool SBSavePopup::init() {
 
 void SBSavePopup::onGameData(CCObject* sender) {
     auto timer = asp::Instant::now();
-    GameManager::get()->save();
+    GameManager::get()->save(false);
     auto elapsed = timer.elapsed();
     Notification::create(fmt::format("Game data saved in {}", SaveButtons::format(elapsed)), NotificationIcon::Success)->show();
 }
 
 void SBSavePopup::onLocalLevels(CCObject* sender) {
     auto timer = asp::Instant::now();
-    LocalLevelManager::get()->save();
+    LocalLevelManager::get()->save(false);
     auto elapsed = timer.elapsed();
     Notification::create(fmt::format("Local levels saved in {}", SaveButtons::format(elapsed)), NotificationIcon::Success)->show();
 }
@@ -136,11 +138,6 @@ void SBSavePopup::onModData(CCObject* sender) {
 
     Notification::create(fmt::format("Mod data saved in {} (settings {}/{}, save data {}/{})",
         SaveButtons::format(elapsed), settings, size, saved, size), icon)->show();
-}
-
-void SBSavePopup::textChanged(CCTextInputNode* input) {
-    saveQuery = input->getString();
-    updateMods();
 }
 
 void weightedFuzzyMatch(std::string_view str, std::string_view query, double weight, double& current) {

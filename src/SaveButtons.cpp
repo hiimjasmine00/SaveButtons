@@ -1,7 +1,7 @@
 #include "SaveButtons.hpp"
 #include "classes/SBSavePopup.hpp"
 #include <Geode/loader/GameEvent.hpp>
-#include <Geode/loader/Mod.hpp>
+#include <Geode/loader/ModEvent.hpp>
 #include <Geode/loader/ModSettingsManager.hpp>
 
 using namespace geode::prelude;

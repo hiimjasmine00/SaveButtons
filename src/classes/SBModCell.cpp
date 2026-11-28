@@ -3,7 +3,6 @@
 #include <asp/time/Instant.hpp>
 #include <Geode/binding/ButtonSprite.hpp>
 #include <Geode/binding/FLAlertLayer.hpp>
-#include <Geode/loader/Mod.hpp>
 #include <Geode/ui/Notification.hpp>
 #include <Geode/utils/string.hpp>
 
